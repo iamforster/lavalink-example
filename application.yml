@@ -1,0 +1,68 @@
+server:
+    port: 2333
+    address: 0.0.0.0
+
+lavalink:
+    server:
+        password: 'youshallpass'
+        sources:
+            youtube: false
+            bandcamp: true
+            soundcloud: true
+            twitch: true
+            vimeo: true
+        buffers:
+            frame-buffer-duration: 5000
+        resuming:
+            enabled: true
+            timeout: 60
+    plugins:
+        - dependency: 'com.github.topi314.lavasrc:lavasrc-plugin:4.8.0'
+          snapshot: false
+        - dependency: 'dev.lavalink.youtube:youtube-plugin:1.13.4'
+          snapshot: false
+
+plugins:
+    lavasrc:
+        # lavasrc aracılığıyla hangi kaynakları kullanmak istediğini burada belirt.
+        sources:
+            youtube: false # lavasrc'nin YouTube'u kullanmasını sağlıyoruz.
+            spotify: false # Diğerlerini ihtiyacına göre açabilirsin.
+            applemusic: false
+            deezer: false
+            ytdlp: false
+        # Bu ayar, Spotify/Deezer gibi platformlardan gelen linklerin YouTube'da aranmasını sağlar.
+        providers:
+            - 'ytsearch:%QUERY%'
+        youtube:
+            countryCode: 'US' # the country code you want to use for searching & lyrics. See https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2
+            language: 'en'
+        ytdlp:
+            path: 'yt-dlp'
+            searchLimit: 25
+    youtube:
+        enabled: true # Whether this source can be used.
+        allowSearch: true # Whether "ytsearch:" and "ytmsearch:" can be used.
+        allowDirectVideoIds: true # Whether just video IDs can match. If false, only complete URLs will be loaded.
+        allowDirectPlaylistIds: true # Whether just playlist IDs can match. If false, only complete URLs will be loaded.
+        # The clients to use for track loading. See below for a list of valid clients.
+        # Clients are queried in the order they are given (so the first client is queried first and so on...)
+        clients:
+            - MUSIC
+            - ANDROID_VR
+            - WEB
+            - WEBEMBEDDED
+
+logging:
+    file:
+        path: ./logs/
+    level:
+        root: INFO
+        lavalink: INFO
+        dev.lavalink.youtube: DEBUG
+    request:
+        enabled: true
+        includeClientInfo: true
+        includeQueryString: true
+        includePayload: true
+        maxPayloadLength: 10000
